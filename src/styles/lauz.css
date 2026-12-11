@@ -1,0 +1,59 @@
+/* Lauz Angeles: a paleta da casa (logo e fachada) por cima do preto e osso do kit: vermelho do carro e da faixa, amarelo/ouro dos botões da agenda */
+:root {
+  --vermelho: #e3161d;
+  --vermelho-2: #b80f15;
+  --amarelo: #f4c23a;
+  --amarelo-2: #ffd864;
+}
+
+/* logo redondo na nav e no cartão-presente */
+.nav__logo .logo { width: 44px; height: 44px; border-radius: 50%; display: block; transition: transform 0.6s var(--curva); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12); }
+@media (hover: hover) { .nav__logo:hover .logo { transform: rotate(-8deg) scale(1.05); } }
+.cartao-metal__logo { width: 46px; height: 46px; border-radius: 50%; display: block; }
+@media (max-width: 760px) { .nav__logo .logo { width: 38px; height: 38px; } }
+
+/* botão principal em amarelo, com o preenchimento do hover em amarelo claro */
+.botao--claro { background: var(--amarelo); color: var(--tinta); }
+.botao--claro::before { background: var(--amarelo-2); }
+
+/* o nome do topo: "lauz" em ouro, "angeles" em vermelho, ainda acesos pelo canhão de luz */
+.hero__p--1 { color: rgb(244 194 58 / calc(1 - var(--luz, 0))); }
+.hero__p--2 { color: rgb(227 22 29 / calc(1 - var(--luz, 0))); }
+.hero__p--1::after { background-image: radial-gradient(calc(700 * var(--u)) calc(1250 * var(--u)) at var(--foco-px, 680px) calc(470 * var(--u)), #fff0b8 0%, #f4c23a 26%, #c08d1c 50%, #6e4f0e 74%, #3a2906 100%); }
+.hero__p--2::after { background-image: radial-gradient(calc(700 * var(--u)) calc(1250 * var(--u)) at var(--foco-px, 680px) calc(470 * var(--u)), #ff7a6e 0%, #f0262c 24%, #c3121a 48%, #7c0a0f 72%, #3e0507 100%); }
+
+/* palavras fortes dos títulos, rótulos, status e detalhes */
+.secao--escura .titulo .forte, .fecho__titulo .forte, .manifesto__frase .forte { color: var(--vermelho); }
+.secao--clara .titulo .forte { color: var(--vermelho-2); }
+.secao--escura .rotulo, .manifesto__rotulo { color: var(--amarelo); }
+.hero__status .ponto { color: var(--vermelho); background: var(--vermelho); }
+:focus-visible { outline-color: var(--amarelo); }
+::selection { background: var(--vermelho); color: #fff; }
+.adesivo { border-color: var(--amarelo); color: var(--amarelo); }
+
+/* rodapé: o nome gigante no vermelho da casa */
+.rodape__nome { background: radial-gradient(42% 120% at var(--mx, 50%) 20%, #ff6a5f 0%, #e3161d 30%, #8e0c11 62%, #2a0405 100%); }
+
+/* onde fica: as três unidades e a foto da fachada */
+.unidades { list-style: none; margin: calc(26 * var(--su)) 0 0; padding: 0; display: grid; gap: 10px; }
+.unidades li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid var(--amarelo); border-radius: 10px; }
+.unidades b { font: 700 calc(20 * var(--su)) / 1.1 var(--display); letter-spacing: -0.02em; color: var(--branco); }
+.unidades span { font-size: 12px; color: var(--cinza-1); }
+.unidades li:hover { background: rgb(244 194 58 / 0.08); }
+.fachada { margin: 0; position: relative; border-radius: 14px; overflow: hidden; align-self: stretch; min-height: 420px; }
+.fachada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.fachada figcaption { position: absolute; left: 16px; bottom: 14px; padding: 6px 10px; border-radius: 6px; background: rgb(7 7 7 / 0.72); color: var(--branco); font-size: 12px; }
+@media (max-width: 760px) { .fachada { min-height: 360px; } .unidades b { font-size: 18px; } }
+
+/* a frase do topo como manchete: no vazio à direita, grande, com o "bem-vindo" em rótulo amarelo */
+.hero__frase { left: auto; right: calc(56 * var(--u)); top: calc(190 * var(--u)); align-items: flex-end; text-align: right; font-size: calc(58 * var(--u)); line-height: 1.02; color: var(--branco); }
+.hero__frase-rotulo { display: block; white-space: nowrap; margin-bottom: calc(18 * var(--u)); font: 600 max(12px, calc(14 * var(--u))) / 1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amarelo); }
+.hero__frase-rotulo::before { content: ''; display: inline-block; vertical-align: middle; margin: -3px 12px 0 0; width: calc(34 * var(--u)); height: 2px; background: var(--vermelho); }
+.hero__frase-forte { color: var(--amarelo); }
+@media (max-width: 760px) {
+  .hero__frase { left: 20px; right: 20px; top: calc(76 * var(--u)); align-items: flex-start; text-align: left; font-size: calc(26 * var(--u)); }
+  .hero__frase-rotulo { font-size: 11px; letter-spacing: 0.12em; margin-bottom: 8px; }
+  .hero__frase-rotulo::before { width: 22px; }
+  .hero__p--1 { top: calc(146 * var(--u)); }
+  .hero__p--2 { top: calc(458 * var(--u)); }
+}
